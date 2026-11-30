@@ -1,0 +1,28 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: taskana
+  namespace: taskana
+spec:
+  ingressClassName: nginx
+  rules:
+  - host: taskana.huydev38.id.vn
+    http:
+      paths:
+      - backend:
+          service:
+            name: taskana-backend
+            port:
+              number: 8080
+        path: /taskana/api
+        pathType: Prefix
+  - host: taskana.huydev38.id.vn
+    http:
+      paths:
+      - backend:
+          service:
+            name: taskana-web
+            port:
+              number: 8080
+        path: /
+        pathType: Prefix

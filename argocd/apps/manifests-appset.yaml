@@ -1,0 +1,33 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: taskana-manifests
+  namespace: argocd
+spec:
+  goTemplate: true
+  goTemplateOptions:
+    - missingkey=error
+  generators:
+    - git:
+        repoURL: git@github.com:huydev38/taskana-deploy.git
+        revision: main
+        directories:
+          - path: manifests/*
+  template:
+    metadata:
+      name: 'taskana-{{ .path.basename }}'
+    spec:
+      project: default
+      source:
+        repoURL: git@github.com:huydev38/taskana-deploy.git
+        targetRevision: main
+        path: '{{ .path.path }}'
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: taskana
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true

@@ -1,0 +1,23 @@
+##BOOTSTRAP APPLICATION
+##Auto sync all applicationSets in the argocd/apps folder
+
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: taskana-root
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  source:
+    repoURL: git@github.com:huydev38/taskana-deploy.git
+    targetRevision: main
+    path: argocd/apps
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

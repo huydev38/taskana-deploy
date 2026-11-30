@@ -1,4 +1,4 @@
-nameOverride: taskana-backend
+nameOverride: taskana-web
 fullnameOverride: ""
 
 namespace:
@@ -8,8 +8,8 @@ namespace:
 replicaCount: 1
 
 image:
-  repository: registry-1.docker.io/huydev38/taskana-backend
-  tag: "v0.1.3"
+  repository: registry-1.docker.io/huydev38/taskana-web
+  tag: "v0.1.2"
   pullPolicy: IfNotPresent
   pullSecrets: []
 
@@ -21,12 +21,6 @@ service:
   targetPort: http
 
 ingress:
-  enabled: true
-  className: nginx
-  annotations: {}
-  host: taskana.huydev38.id.vn
-  path: /taskana/api
-  pathType: Prefix
-  tls: []
+  enabled: false
 
 resources: {}

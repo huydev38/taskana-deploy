@@ -4,16 +4,18 @@ metadata:
   name: taskana-services
   namespace: argocd
 spec:
+  goTemplate: true
+  goTemplateOptions:
+    - missingkey=error
   generators:
-    - list:
-        elements:
-          - name: taskana-backend
-            namespace: taskana
-          - name: taskana-web
-            namespace: taskana
+    - git:
+        repoURL: git@github.com:huydev38/taskana-deploy.git
+        revision: main
+        files:
+          - path: values/*.yaml
   template:
     metadata:
-      name: "{{name}}"
+      name: '{{ .path.filename | trimSuffix ".yaml" }}'
     spec:
       project: default
       sources:
@@ -22,13 +24,13 @@ spec:
           targetRevision: 0.1.0
           helm:
             valueFiles:
-              - $values/argocd/values/{{name}}.yaml
+              - $values/{{ .path.path }}/{{ .path.filename }}
         - repoURL: git@github.com:huydev38/taskana-deploy.git
           targetRevision: main
-          ref: values ##reference to $values
+          ref: values
       destination:
         server: https://kubernetes.default.svc
-        namespace: "{{namespace}}"
+        namespace: taskana
       syncPolicy:
         automated:
           prune: true
