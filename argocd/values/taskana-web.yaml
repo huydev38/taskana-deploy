@@ -2,8 +2,8 @@ nameOverride: taskana-web
 fullnameOverride: ""
 
 namespace:
-  create: true
-  name: taskana-web
+  create: false
+  name: taskana
 
 replicaCount: 1
 

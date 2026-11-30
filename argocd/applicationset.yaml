@@ -8,9 +8,9 @@ spec:
     - list:
         elements:
           - name: taskana-backend
-            namespace: taskana-backend
+            namespace: taskana
           - name: taskana-web
-            namespace: taskana-web
+            namespace: taskana
   template:
     metadata:
       name: "{{name}}"
