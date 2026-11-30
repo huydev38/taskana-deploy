@@ -23,8 +23,8 @@ spec:
           helm:
             valueFiles:
               - $values/argocd/values/{{name}}.yaml
-        - repoURL: https://github.com/huydev38/REPOSITORY.git
-          targetRevision: HEAD
+        - repoURL: git@github.com:huydev38/taskana-deploy.git
+          targetRevision: main
           ref: values ##reference to $values
       destination:
         server: https://kubernetes.default.svc

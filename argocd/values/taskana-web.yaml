@@ -8,8 +8,8 @@ namespace:
 replicaCount: 1
 
 image:
-  repository: YOUR_DOCKERHUB_USERNAME/taskana-web
-  tag: "REPLACE_WITH_IMAGE_TAG"
+  repository: registry-1.docker.io/huydev38/taskana-web
+  tag: "v0.1.0"
   pullPolicy: IfNotPresent
   pullSecrets: []
 
@@ -24,7 +24,7 @@ ingress:
   enabled: true
   className: nginx
   annotations: {}
-  host: taskana-web.example.com
+  host: taskana.huydev38.id.vn
   path: /
   pathType: Prefix
   tls: []
