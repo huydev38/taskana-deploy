@@ -16,6 +16,15 @@ spec:
               number: 8080
         path: /taskana/api
         pathType: Prefix
+
+      - backend:
+          service:
+            name: taskana-backend
+            port:
+              number: 8080
+        path: /taskana/login
+        pathType: Prefix
+
       - backend:
           service:
             name: taskana-web
