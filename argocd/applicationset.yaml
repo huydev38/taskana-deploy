@@ -1,0 +1,37 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: taskana-services
+  namespace: argocd
+spec:
+  generators:
+    - list:
+        elements:
+          - name: taskana-backend
+            namespace: taskana-backend
+          - name: taskana-web
+            namespace: taskana-web
+  template:
+    metadata:
+      name: "{{name}}"
+    spec:
+      project: default
+      sources:
+        - repoURL: registry-1.docker.io/huydev38
+          chart: app-chart
+          targetRevision: 0.1.0
+          helm:
+            valueFiles:
+              - $values/argocd/values/{{name}}.yaml
+        - repoURL: https://github.com/huydev38/REPOSITORY.git
+          targetRevision: HEAD
+          ref: values ##reference to $values
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: "{{namespace}}"
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true

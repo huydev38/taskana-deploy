@@ -1,0 +1,32 @@
+nameOverride: taskana-backend
+fullnameOverride: ""
+
+namespace:
+  create: true
+  name: taskana-backend
+
+replicaCount: 1
+
+image:
+  repository: YOUR_DOCKERHUB_USERNAME/taskana-backend
+  tag: "REPLACE_WITH_IMAGE_TAG"
+  pullPolicy: IfNotPresent
+  pullSecrets: []
+
+containerPort: 8080
+
+service:
+  type: ClusterIP
+  port: 8080
+  targetPort: http
+
+ingress:
+  enabled: true
+  className: nginx
+  annotations: {}
+  host: taskana-backend.example.com
+  path: /
+  pathType: Prefix
+  tls: []
+
+resources: {}
