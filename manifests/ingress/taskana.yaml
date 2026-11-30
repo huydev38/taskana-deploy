@@ -16,13 +16,11 @@ spec:
               number: 8080
         path: /taskana/api
         pathType: Prefix
-  - host: taskana.huydev38.id.vn
-    http:
-      paths:
-      - backend:
+      - frontend:
           service:
             name: taskana-web
             port:
               number: 8080
         path: /
         pathType: Prefix
+      
