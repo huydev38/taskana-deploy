@@ -21,11 +21,11 @@ service:
   targetPort: http
 
 ingress:
-  enabled: false
+  enabled: true
   className: nginx
   annotations: {}
-  host: taskana-backend.example.com
-  path: /
+  host: taskana.huydev38.id.vn
+  path: /taskana/api
   pathType: Prefix
   tls: []
 
