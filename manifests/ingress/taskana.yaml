@@ -5,6 +5,10 @@ metadata:
   namespace: taskana
 spec:
   ingressClassName: nginx
+  tls:
+    - hosts:
+      - "taskana.huydev38.id.vn"
+      secretName: huydev38-tls
   rules:
   - host: taskana.huydev38.id.vn
     http:
